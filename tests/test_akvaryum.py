@@ -46,19 +46,24 @@ class PaketTesti(unittest.TestCase):
 class YerlesimTesti(unittest.TestCase):
     sahne = paket.Sahne("deneme", 24, 40, 80, (_kare(40, 80),))
 
-    def test_should_center_without_stretching_when_terminal_is_larger(self):
-        yer = oynatici.Yerlesim(self.sahne, 200, 61, buyut=False)
+    def test_should_fill_whole_window_when_mode_is_default(self):
+        yer = oynatici.Yerlesim(self.sahne, 271, 62)
+        self.assertEqual((yer.genislik, yer.yukseklik, yer.sol, yer.ust), (271, 61, 0, 0))
+        self.assertFalse(yer.kucuk or yer.sikisik)
+
+    def test_should_center_without_stretching_when_aspect_is_kept(self):
+        yer = oynatici.Yerlesim(self.sahne, 200, 61, oynatici.ORANLI)
         self.assertEqual((yer.genislik, yer.yukseklik), (80, 40))
         self.assertEqual((yer.sol, yer.ust), (60, 10))
         self.assertTrue(yer.kucuk)
 
     def test_should_keep_aspect_ratio_when_terminal_is_smaller(self):
-        yer = oynatici.Yerlesim(self.sahne, 80, 21, buyut=False)
+        yer = oynatici.Yerlesim(self.sahne, 80, 21, oynatici.ORANLI)
         self.assertEqual((yer.genislik, yer.yukseklik), (40, 20))
         self.assertTrue(yer.sikisik)
 
     def test_should_fill_one_dimension_when_upscaling(self):
-        yer = oynatici.Yerlesim(self.sahne, 400, 81, buyut=True)
+        yer = oynatici.Yerlesim(self.sahne, 400, 81, oynatici.BUYUT)
         self.assertEqual((yer.genislik, yer.yukseklik), (160, 80))
 
 
@@ -73,10 +78,10 @@ class EkranTesti(unittest.TestCase):
         sahne = paket.Sahne("d", 24, 3, 4, (frame, frame))
         ekran, out = self._ekran()
         with mock.patch.object(terminal, "boyut", return_value=(4, 4)):
-            ekran.ciz(sahne, 0, False)
+            ekran.ciz(sahne, 0, oynatici.ORANLI)
             out.truncate(0)
             out.seek(0)
-            ekran.ciz(sahne, 1, False)
+            ekran.ciz(sahne, 1, oynatici.ORANLI)
         self.assertEqual(out.getvalue(), "")
 
     def test_should_redraw_only_changed_cell_when_one_glyph_changes(self):
@@ -86,10 +91,10 @@ class EkranTesti(unittest.TestCase):
         sahne = paket.Sahne("d", 24, 3, 4, (bytes(first), bytes(second)))
         ekran, out = self._ekran()
         with mock.patch.object(terminal, "boyut", return_value=(4, 4)):
-            ekran.ciz(sahne, 0, False)
+            ekran.ciz(sahne, 0, oynatici.ORANLI)
             out.truncate(0)
             out.seek(0)
-            ekran.ciz(sahne, 1, False)
+            ekran.ciz(sahne, 1, oynatici.ORANLI)
         sent = out.getvalue()
         self.assertTrue(sent.startswith("\x1b[2;2H"))
         self.assertEqual(sent.count("Z"), 1)

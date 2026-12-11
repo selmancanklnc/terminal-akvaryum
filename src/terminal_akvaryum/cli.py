@@ -35,15 +35,17 @@ Sahneler ve ayar:
 
 Seçenekler:
   --bir-kez    sahneyi bir kez oynatıp çıkar (varsayılan: döngü)
-  --buyut      küçük sahneyi pencereyi dolduracak kadar büyütür
+  --oranli     tam ekran yerine sahnenin oranını koruyup ortalar
+  --buyut      oranı korur ve sahneyi pencereye sığacak kadar büyütür
   --surum      sürümü gösterir
 
 Kaldırma:
   {KOMUT} kaldir          programı ve ayarlarını onay alarak siler
 
-İpucu: Görüntü pencereye göre küçük kalırsa yazı boyutunu büyüt
-(macOS: ⌘ +, Windows Terminal: Ctrl +). Yazı büyüdükçe sahne
-netliğini koruyarak ekranı doldurur.
+Sahneler varsayılan olarak bütün pencereyi doldurur. Sahneler dikey
+çekildiği için yatay bir pencerede genişlemiş görünür; özgün oran
+için --oranli kullan ve yazı boyutunu büyüt (macOS: ⌘ +, Windows
+Terminal: Ctrl +).
 """
 
 
@@ -158,7 +160,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("deger", nargs="?", help=argparse.SUPPRESS)
     parser.add_argument("-h", "--help", "--yardim", action="help", help=argparse.SUPPRESS)
     parser.add_argument("--bir-kez", action="store_true", help=argparse.SUPPRESS)
-    parser.add_argument("--buyut", action="store_true", help=argparse.SUPPRESS)
+    gorunum = parser.add_mutually_exclusive_group()
+    gorunum.add_argument("--oranli", action="store_true", help=argparse.SUPPRESS)
+    gorunum.add_argument("--buyut", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--surum", "--version", action="version", version=f"{KOMUT} {__version__}",
                         help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
@@ -189,7 +193,8 @@ def main(argv: list[str] | None = None) -> int:
     terminal.onceligi_dusur()
     from . import oynatici
 
-    oynatici.oynat(liste, liste.index(bilgi), dongu=not args.bir_kez, gezinti=gezinti, buyut=args.buyut)
+    mod = oynatici.BUYUT if args.buyut else oynatici.ORANLI if args.oranli else oynatici.DOLDUR
+    oynatici.oynat(liste, liste.index(bilgi), dongu=not args.bir_kez, gezinti=gezinti, mod=mod)
     return 0
 
 

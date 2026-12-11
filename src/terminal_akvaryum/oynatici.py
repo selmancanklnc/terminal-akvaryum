@@ -12,6 +12,9 @@ from . import sahneler, terminal
 from .paket import Sahne
 
 DURUM_SURESI = 4.0  # seconds the status bar stays after a scene starts
+
+# Display modes: fill the window, keep the aspect ratio, or keep it and enlarge to fit.
+DOLDUR, ORANLI, BUYUT = "doldur", "oranli", "buyut"
 _SIYAH = (0, 0, 0)
 
 
@@ -26,20 +29,26 @@ def _secici(indices: Sequence[int]) -> Callable[[bytes], tuple[int, ...]]:
 class Yerlesim:
     """Where a scene's cell grid lands on the screen for one terminal size."""
 
-    def __init__(self, sahne: Sahne, sutun: int, satir: int, buyut: bool) -> None:
+    def __init__(self, sahne: Sahne, sutun: int, satir: int, mod: str = DOLDUR) -> None:
         self.ekran = (sutun, satir)
         self.sahne = sahne
-        self.buyut = buyut
+        self.mod = mod
         alan_s, alan_h = max(1, sutun), max(1, satir - 1)  # last line: status bar
-        oran = min(alan_s / sahne.sutun, alan_h / sahne.satir)
-        if not buyut:
-            oran = min(1.0, oran)  # never stretch glyphs unless asked: it smears the art
-        self.genislik = max(1, min(alan_s, int(sahne.sutun * oran)))
-        self.yukseklik = max(1, min(alan_h, int(sahne.satir * oran)))
+        if mod == DOLDUR:
+            # Scenes are portrait reels; filling a landscape window widens them, by design.
+            self.genislik, self.yukseklik = alan_s, alan_h
+            oran = 1.0
+        else:
+            oran = min(alan_s / sahne.sutun, alan_h / sahne.satir)
+            if mod == ORANLI:
+                oran = min(1.0, oran)  # keep every glyph as drawn; only shrink when the window is small
+            self.genislik = max(1, min(alan_s, int(sahne.sutun * oran)))
+            self.yukseklik = max(1, min(alan_h, int(sahne.satir * oran)))
         self.ust = (alan_h - self.yukseklik) // 2
         self.sol = (alan_s - self.genislik) // 2
-        self.kucuk = oran >= 1.0 and (alan_s > sahne.sutun * 1.3 or alan_h > sahne.satir * 1.3)
-        self.sikisik = oran < 0.75  # a quarter of the detail or more is lost
+        self.kucuk = mod == ORANLI and oran >= 1.0 and (
+            alan_s > sahne.sutun * 1.3 or alan_h > sahne.satir * 1.3)
+        self.sikisik = mod != DOLDUR and oran < 0.75  # a quarter of the detail or more is lost
         xs = [int((x + 0.5) * sahne.sutun / self.genislik) for x in range(self.genislik)]
         ys = [int((y + 0.5) * sahne.satir / self.yukseklik) for y in range(self.yukseklik)]
         self.satirlar = []
@@ -69,11 +78,11 @@ class Ekran:
         self.durum_metni = ""
         self._yaz("\x1b[0m\x1b[48;2;0;0;0m\x1b[2J")
 
-    def ciz(self, sahne: Sahne, index: int, buyut: bool) -> None:
+    def ciz(self, sahne: Sahne, index: int, mod: str = DOLDUR) -> None:
         sutun, satir = terminal.boyut()
         yer = self.yerlesim
-        if yer is None or yer.ekran != (sutun, satir) or yer.sahne is not sahne or yer.buyut != buyut:
-            self.yerlesim = yer = Yerlesim(sahne, sutun, satir, buyut)
+        if yer is None or yer.ekran != (sutun, satir) or yer.sahne is not sahne or yer.mod != mod:
+            self.yerlesim = yer = Yerlesim(sahne, sutun, satir, mod)
             self.temizle()
         glyphs, ink, paper = sahne.katmanlar(index)
         onceki = self.onceki or [None] * yer.yukseklik
@@ -123,7 +132,7 @@ class Ekran:
 
 
 def oynat(liste: Sequence[sahneler.Bilgi], baslangic: int = 0, *, dongu: bool = True,
-          gezinti: bool = False, buyut: bool = False, cikis=None) -> None:
+          gezinti: bool = False, mod: str = DOLDUR, cikis=None) -> None:
     """Play scenes from `liste`; arrows switch scenes, space pauses, q quits."""
     cikis = cikis or sys.stdout
     ekran = Ekran(cikis)
@@ -159,7 +168,7 @@ def oynat(liste: Sequence[sahneler.Bilgi], baslangic: int = 0, *, dongu: bool = 
                             return
                         baslangic_zamani += sahne.sure * (kare // len(sahne.kareler))
                         kare %= len(sahne.kareler)
-                    ekran.ciz(sahne, kare, buyut)
+                    ekran.ciz(sahne, kare, mod)
                     ekran.durum(_durum_metni(bilgi, len(liste), sira, gecen, duraklama is not None,
                                              ekran.yerlesim))
                     bekle = (kare + 1) / sahne.fps - gecen if duraklama is None else 0.1
