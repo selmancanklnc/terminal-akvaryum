@@ -23,8 +23,8 @@ Palyaço balığından dört mevsime, renkli karakterlerle çizilmiş sekiz kıs
 - **Bağımlılık yok.** Oynatıcı yalnızca Python'un standart kütüphanesini kullanır.
 - **Bilgisayarı yormaz.** Kareler önceden hesaplanmıştır; oynatırken yalnızca değişen hücreler
   ekrana yazılır ve program düşük öncelikte çalışır.
-- **Net görüntü.** Sahneler gerilmez; oranı korunarak ortalanır. Yazı boyutunu büyüttükçe
-  ekranı doldurur.
+- **Tam ekran.** Sahneler bütün pencereyi doldurur; istersen `--oranli` ile özgün oranında
+  izleyebilirsin.
 - **Tamamen Türkçe.** Komutlar, yardım, ayarlar ve hata mesajları.
 
 ## Kurulum
@@ -75,7 +75,8 @@ terminal-akvaryum -h         # yardım
 | Seçenek | İşlev |
 | --- | --- |
 | `--bir-kez` | Sahneyi bir kez oynatıp çıkar (varsayılan: döngü) |
-| `--buyut` | Küçük sahneyi pencereyi dolduracak kadar büyütür |
+| `--oranli` | Tam ekran yerine sahnenin özgün oranını koruyup ortalar |
+| `--buyut` | Oranı korur ve sahneyi pencereye sığacak kadar büyütür |
 | `--surum` | Sürümü gösterir |
 
 Favori sahne `~/.config/terminal-akvaryum/ayarlar.json` dosyasında
@@ -114,10 +115,10 @@ Numarayla ya da adıyla oynat: `terminal-akvaryum 6` veya `terminal-akvaryum dor
 - **24-bit renk destekleyen bir terminal kullan.** macOS'ta iTerm2, Ghostty, WezTerm ya da güncel
   macOS sürümlerindeki Terminal.app; Windows'ta Windows Terminal. Eski Terminal.app sürümleri 24-bit
   rengi desteklemez, renkler bozuk görünür.
-- **Ekranı doldurmak için yazı boyutunu büyüt** (macOS: <kbd>⌘</kbd> <kbd>+</kbd>,
-  Windows Terminal: <kbd>Ctrl</kbd> <kbd>+</kbd>). Sahneler 72–144 sütunluk ızgaralardır;
-  karakterleri çoğaltarak germek görüntüyü bulanıklaştırır, yazıyı büyütmek ise netliği korur.
-  Yine de germek istersen `--buyut` seçeneğini kullan.
+- **Tam ekran ya da özgün oran.** Sahneler dikey (9:16) çekilmiştir. Varsayılan tam ekran
+  modu yatay bir pencereyi doldururken sahneyi yatayda genişletir. Özgün oran için `--oranli`
+  kullan; sahne pencereye göre küçük kalırsa yazı boyutunu büyüt (macOS: <kbd>⌘</kbd> <kbd>+</kbd>,
+  Windows Terminal: <kbd>Ctrl</kbd> <kbd>+</kbd>).
 
 ## Nasıl çalışır?
 
@@ -137,7 +138,8 @@ terminal-akvaryum bu hesabı bir kez, en yüksek kalitede yapar ve sonucu paketl
    ihtiyaç duyduğunda geri çekilir.
 
 Ölçüm (MacBook, 271×62 hücrelik pencere, sistemle gelen Python 3.9): sahneler orijinal kare
-hızında oynarken işlemci kullanımı %17–28, terminale giden veri saniyede 250 KB–1,2 MB.
+hızında oynarken işlemci kullanımı tam ekranda %30–39, `--oranli` ile %17–28; terminale giden
+veri saniyede 0,4–2 MB.
 Aynı sahnelerin canlı simülasyonu %45–150 işlemci kullanır (%100 bir çekirdeğin tamamı demektir).
 
 ## Kaldırma
