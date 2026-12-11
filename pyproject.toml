@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "terminal-akvaryum"
+dynamic = ["version"]
+description = "Terminalde canlı ASCII sahneleri: palyaço balığından dört mevsime sekiz animasyon."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+requires-python = ">=3.9"
+authors = [{ name = "Selmancan Kılınç" }]
+keywords = ["ascii", "ascii-art", "terminal", "animation", "ansi", "turkce"]
+classifiers = [
+  "Environment :: Console",
+  "Natural Language :: Turkish",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: Artistic Software",
+  "Topic :: Terminals",
+]
+dependencies = []
+
+[project.urls]
+Kaynak = "https://github.com/selmancanklnc/terminal-akvaryum"
+Sorunlar = "https://github.com/selmancanklnc/terminal-akvaryum/issues"
+
+[project.scripts]
+terminal-akvaryum = "terminal_akvaryum.cli:main"
+
+[tool.hatch.version]
+path = "src/terminal_akvaryum/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/terminal_akvaryum"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/.github", "/docs/*.gif"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "I"]
