@@ -5,14 +5,15 @@
 **Terminalinde canlı ASCII sahneleri.**
 Palyaço balığından dört mevsime, renkli karakterlerle çizilmiş sekiz kısa animasyon.
 
-[![CI](https://github.com/selmancanklnc/terminal-akvaryum/actions/workflows/ci.yml/badge.svg)](https://github.com/selmancanklnc/terminal-akvaryum/actions/workflows/ci.yml)
+[![CI](https://github.com/selmancanklnc/terminal-akvaryum/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/selmancanklnc/terminal-akvaryum/actions/workflows/ci.yml)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-blue.svg)](LICENSE)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776ab.svg)
 ![macOS · Windows · Linux](https://img.shields.io/badge/platform-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-555.svg)
 
-<img src="docs/sahneler/palyaco-baligi.webp" width="260" alt="Palyaço balığı anemonun üzerinde yüzüyor">
-<img src="docs/sahneler/kopekbaligi.webp" width="260" alt="Köpekbalığı bir balık sürüsüne yaklaşıyor">
-<img src="docs/sahneler/bazalt-kemer.webp" width="260" alt="Batiskaf bazalt bir kemerin altına iniyor">
+<img src="docs/sahneler/kopekbaligi.webp" width="200" alt="Köpekbalığı bir balık sürüsüne yaklaşıyor">
+<img src="docs/sahneler/dort-mevsim.webp" width="200" alt="Göl kıyısında sonbahar renkli bir elma ağacı">
+<img src="docs/sahneler/kilic-baligi.webp" width="200" alt="Mavi suda bir sardalya sürüsü ve kılıç balığı">
+<img src="docs/sahneler/bazalt-kemer.webp" width="200" alt="Batiskaf bazalt bir kemerin altına iniyor">
 
 </div>
 
@@ -65,13 +66,13 @@ terminal-akvaryum sec        # favori sahneyi seçer
 terminal-akvaryum -h         # yardım
 ```
 
-| Oynatırken | |
+| Tuş | İşlev |
 | --- | --- |
 | <kbd>←</kbd> / <kbd>→</kbd> | Önceki / sonraki sahne |
 | <kbd>Boşluk</kbd> | Duraklat / devam et |
 | <kbd>q</kbd> veya <kbd>Esc</kbd> | Çık |
 
-| Seçenek | |
+| Seçenek | İşlev |
 | --- | --- |
 | `--bir-kez` | Sahneyi bir kez oynatıp çıkar (varsayılan: döngü) |
 | `--buyut` | Küçük sahneyi pencereyi dolduracak kadar büyütür |
@@ -82,16 +83,31 @@ Favori sahne `~/.config/terminal-akvaryum/ayarlar.json` dosyasında
 
 ## Sahneler
 
-| | Sahne | Süre |
-| --- | --- | --- |
-| <img src="docs/sahneler/palyaco-baligi.webp" width="120" alt=""> | **1 · Palyaço Balığı ve Anemon**<br>Kuyruğuyla suyu iten bir palyaço balığı; dokunduğu anemon kolları bükülüp ışıldar. | 22 sn |
-| <img src="docs/sahneler/denizanasi.webp" width="120" alt=""> | **2 · Denizanası Kalbi**<br>İki denizanası sarmal çizerek yükselir; yandan bakınca gövdeleri bir kalp oluşturur. | 20 sn |
-| <img src="docs/sahneler/kopekbaligi.webp" width="120" alt=""> | **3 · Köpekbalığı Avı**<br>Bir köpekbalığı 80 balıklık sürüye yaklaşır, sürüden kopan tek balığın peşine düşer. | 20 sn |
-| <img src="docs/sahneler/nilufer.webp" width="120" alt=""> | **4 · Nilüfer**<br>Yağmurdan sonra mor bir nilüfer açar; bir bombus arısı konar, yapraktan gölete damla süzülür. | 20 sn |
-| <img src="docs/sahneler/kus.webp" width="120" alt=""> | **5 · Ormandaki Kuş**<br>Bir kuş orman tepesinde süzülüp güneşin önünden geçer; kanadının gölgesi sise düşer. | 16 sn |
-| <img src="docs/sahneler/dort-mevsim.webp" width="120" alt=""> | **6 · Dört Mevsim**<br>Göl kıyısındaki bir meyve bahçesinde bir yıl: gölet donar, çözülür; elma ağacı yaprak döküp yeniden çiçeklenir. | 42 sn |
-| <img src="docs/sahneler/kilic-baligi.webp" width="120" alt=""> | **7 · Kılıç Balığı ve Sardalyalar**<br>Bir kılıç balığı sardalya sürüsünü ikiye böler, birini yakalayıp derinlere yüzer. | 10 sn |
-| <img src="docs/sahneler/bazalt-kemer.webp" width="120" alt=""> | **8 · Bazalt Kemer**<br>Kehribar renkli bir batiskaf bazalt bir kemerin altına iner, lambalarıyla karanlık mağarayı tarar. | 20 sn |
+<table>
+  <tr>
+    <td align="center" valign="top"><img src="docs/sahneler/palyaco-baligi.webp" width="160" alt="Palyaço Balığı ve Anemon"><br><b>1 · Palyaço Balığı ve Anemon</b><br><sub>22 sn</sub></td>
+    <td align="center" valign="top"><img src="docs/sahneler/denizanasi.webp" width="160" alt="Denizanası Kalbi"><br><b>2 · Denizanası Kalbi</b><br><sub>20 sn</sub></td>
+    <td align="center" valign="top"><img src="docs/sahneler/kopekbaligi.webp" width="160" alt="Köpekbalığı Avı"><br><b>3 · Köpekbalığı Avı</b><br><sub>20 sn</sub></td>
+    <td align="center" valign="top"><img src="docs/sahneler/nilufer.webp" width="160" alt="Nilüfer"><br><b>4 · Nilüfer</b><br><sub>20 sn</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="docs/sahneler/kus.webp" width="160" alt="Ormandaki Kuş"><br><b>5 · Ormandaki Kuş</b><br><sub>16 sn</sub></td>
+    <td align="center" valign="top"><img src="docs/sahneler/dort-mevsim.webp" width="160" alt="Dört Mevsim"><br><b>6 · Dört Mevsim</b><br><sub>42 sn</sub></td>
+    <td align="center" valign="top"><img src="docs/sahneler/kilic-baligi.webp" width="160" alt="Kılıç Balığı ve Sardalyalar"><br><b>7 · Kılıç Balığı ve Sardalyalar</b><br><sub>10 sn</sub></td>
+    <td align="center" valign="top"><img src="docs/sahneler/bazalt-kemer.webp" width="160" alt="Bazalt Kemer"><br><b>8 · Bazalt Kemer</b><br><sub>20 sn</sub></td>
+  </tr>
+</table>
+
+1. **Palyaço Balığı ve Anemon**: Kuyruğuyla suyu iten bir palyaço balığı; dokunduğu anemon kolları bükülüp ışıldar.
+2. **Denizanası Kalbi**: İki denizanası sarmal çizerek yükselir; yandan bakınca gövdeleri bir kalp oluşturur.
+3. **Köpekbalığı Avı**: Bir köpekbalığı 80 balıklık sürüye yaklaşır, sürüden kopan tek balığın peşine düşer.
+4. **Nilüfer**: Yağmurdan sonra mor bir nilüfer açar; bir bombus arısı konar, yapraktan gölete damla süzülür.
+5. **Ormandaki Kuş**: Bir kuş orman tepesinde süzülüp güneşin önünden geçer; kanadının gölgesi sise düşer.
+6. **Dört Mevsim**: Göl kıyısındaki bir meyve bahçesinde bir yıl: gölet donar, çözülür; elma ağacı yaprak döküp yeniden çiçeklenir.
+7. **Kılıç Balığı ve Sardalyalar**: Bir kılıç balığı sardalya sürüsünü ikiye böler, birini yakalayıp derinlere yüzer.
+8. **Bazalt Kemer**: Kehribar renkli bir batiskaf bazalt bir kemerin altına iner, lambalarıyla karanlık mağarayı tarar.
+
+Numarayla ya da adıyla oynat: `terminal-akvaryum 6` veya `terminal-akvaryum dort-mevsim`.
 
 ## En iyi görüntü için
 
@@ -99,7 +115,7 @@ Favori sahne `~/.config/terminal-akvaryum/ayarlar.json` dosyasında
   macOS sürümlerindeki Terminal.app; Windows'ta Windows Terminal. Eski Terminal.app sürümleri 24-bit
   rengi desteklemez, renkler bozuk görünür.
 - **Ekranı doldurmak için yazı boyutunu büyüt** (macOS: <kbd>⌘</kbd> <kbd>+</kbd>,
-  Windows Terminal: <kbd>Ctrl</kbd> <kbd>+</kbd>). Sahneler 90–144 sütunluk ızgaralardır;
+  Windows Terminal: <kbd>Ctrl</kbd> <kbd>+</kbd>). Sahneler 72–144 sütunluk ızgaralardır;
   karakterleri çoğaltarak germek görüntüyü bulanıklaştırır, yazıyı büyütmek ise netliği korur.
   Yine de germek istersen `--buyut` seçeneğini kullan.
 
@@ -122,7 +138,7 @@ terminal-akvaryum bu hesabı bir kez, en yüksek kalitede yapar ve sonucu paketl
 
 Ölçüm (MacBook, 271×62 hücrelik pencere, sistemle gelen Python 3.9): sahneler orijinal kare
 hızında oynarken işlemci kullanımı %17–28, terminale giden veri saniyede 250 KB–1,2 MB.
-Aynı sahneler canlı simülasyonla bir işlemci çekirdeğinin tamamını kullanır.
+Aynı sahnelerin canlı simülasyonu %45–150 işlemci kullanır (%100 bir çekirdeğin tamamı demektir).
 
 ## Kaldırma
 
