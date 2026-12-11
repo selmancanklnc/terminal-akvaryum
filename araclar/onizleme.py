@@ -48,6 +48,14 @@ def ciz(sahne: paket.Sahne, index: int, font):
     return image
 
 
+def _kapla(image, width: int, height: int):
+    """Scale to cover width x height, then centre-crop: every preview gets the same frame."""
+    scale = max(width / image.width, height / image.height)
+    resized = image.resize((round(image.width * scale), round(image.height * scale)), resample=3)  # bicubic
+    left, top = (resized.width - width) // 2, (resized.height - height) // 2
+    return resized.crop((left, top, left + width, top + height))
+
+
 def _sahne(kimlik: str) -> paket.Sahne:
     return paket.oku((ROOT / "src/terminal_akvaryum/veri" / f"{kimlik}.akv").read_bytes())
 
@@ -66,6 +74,8 @@ def main() -> None:
     video.add_argument("--sure", type=float, default=4.0)
     video.add_argument("--fps", type=int, default=12)
     video.add_argument("--genislik", type=int, default=360)
+    video.add_argument("--yukseklik", type=int, default=480,
+                       help="crop every preview to the same size so README rows line up")
     args = parser.parse_args()
 
     sahne = _sahne(args.kimlik)
@@ -77,8 +87,7 @@ def main() -> None:
     for n in range(round(args.sure * args.fps)):
         index = int((args.baslangic + n / args.fps) * sahne.fps) % len(sahne.kareler)
         image = ciz(sahne, index, font)
-        height = round(image.height * args.genislik / image.width)
-        frames.append(image.resize((args.genislik, height), resample=3))  # bicubic
+        frames.append(_kapla(image, args.genislik, args.yukseklik))
     args.cikti.parent.mkdir(parents=True, exist_ok=True)
     frames[0].save(args.cikti, save_all=True, append_images=frames[1:], duration=round(1000 / args.fps),
                    loop=0, quality=72, method=6)
